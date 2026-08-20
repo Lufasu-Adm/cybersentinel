@@ -1,0 +1,59 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# FastAPI / Python
+*.log
+
+# Node
+node_modules/
+.next/
+out/
+dist/
+
+# Build
+build/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Machine Learning
+ml/models/*.pkl
+ml/models/*.joblib
+ml/models/*.pt
+ml/models/*.pth
+ml/models/*.onnx
+
+# Dataset
+ml/datasets/*
+!ml/datasets/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+docker-compose.override.yml
