@@ -5,7 +5,6 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class AgentCreate(BaseModel):
-    project_id: uuid.UUID
     name: str = Field(min_length=1, max_length=100)
     hostname: str = Field(min_length=1, max_length=255)
     os: str = Field(min_length=1, max_length=100)

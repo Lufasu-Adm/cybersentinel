@@ -44,8 +44,13 @@ def create_project(
 )
 def list_projects(
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
-    return db.query(Project).all()
+    return (
+        db.query(Project)
+        .filter(Project.owner_id == current_user.id)
+        .all()
+    )
 
 
 @router.get(
@@ -55,10 +60,14 @@ def list_projects(
 def get_project(
     project_id: uuid.UUID,
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     project = (
         db.query(Project)
-        .filter(Project.id == project_id)
+        .filter(
+            Project.id == project_id,
+            Project.owner_id == current_user.id,
+        )
         .first()
     )
 

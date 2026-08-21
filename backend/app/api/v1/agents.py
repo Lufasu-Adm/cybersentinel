@@ -15,11 +15,12 @@ router = APIRouter(
 
 
 @router.post(
-    "",
+    "/projects/{project_id}",
     response_model=AgentResponse,
     status_code=status.HTTP_201_CREATED,
 )
 def create_agent(
+    project_id: uuid.UUID,
     payload: AgentCreate,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
@@ -27,7 +28,7 @@ def create_agent(
     project = (
         db.query(Project)
         .filter(
-            Project.id == payload.project_id,
+            Project.id == project_id,
             Project.owner_id == current_user.id,
         )
         .first()
@@ -46,7 +47,6 @@ def create_agent(
         os=payload.os,
         agent_version=payload.agent_version,
         ip_address=payload.ip_address,
-        status="OFFLINE",
     )
 
     db.add(agent)
@@ -57,17 +57,32 @@ def create_agent(
 
 
 @router.get(
-    "",
+    "/projects/{project_id}",
     response_model=list[AgentResponse],
 )
 def list_agents(
+    project_id: uuid.UUID,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
+    project = (
+        db.query(Project)
+        .filter(
+            Project.id == project_id,
+            Project.owner_id == current_user.id,
+        )
+        .first()
+    )
+
+    if project is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Project not found",
+        )
+
     return (
         db.query(Agent)
-        .join(Project, Agent.project_id == Project.id)
-        .filter(Project.owner_id == current_user.id)
+        .filter(Agent.project_id == project.id)
         .all()
     )
 
